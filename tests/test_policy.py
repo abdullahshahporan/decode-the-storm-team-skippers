@@ -276,7 +276,7 @@ class Policy(H.RunChecks, unittest.TestCase):
         self.assertEqual([e["tick"] for e in self.clean("recon 0-8")["scans"]], [8])
         self.assertEqual(self.clean("recon 0-6")["moves"], 0, "flew to a zone that closes before arrival")
         self.assertEqual(len(self.clean("recon 30-60")["scans"]), 1)
-        self.clean("recon 60-60")
+        self.clean("recon 60-60")   # known limit: a one-tick window can be missed, see STATUS.md
 
     def test_recon_runner_radius(self):
         r = self.clean("recon runner")

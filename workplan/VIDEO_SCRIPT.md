@@ -10,7 +10,7 @@ Rubric: strategy 35%, replay walkthrough 30%, unseen maps and edge cases 20%, cl
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00 | Mission, Gale Corridor (skippers), tick 91, follow D06_S | "This Scout has 46 battery, a critical parcel, and a storm over its hub. Can it deliver and still reach a dock?" Pause two seconds. |
+| 0:00 | Mission, Gale Corridor (skippers), tick 91, follow D06_S | "This Scout has 46 battery, a critical parcel, and a storm right next to it. Can it deliver and still reach a dock?" Pause two seconds. |
 | 0:12 | Overview, tick 0 | "We have 240 ticks and more orders than we can serve. The starter bot flies out without checking the way back. On this map it loses 8 of 9 drones." |
 | 0:28 | Fleet tab: 6 Scouts, 5 Runners | "We draft only Scouts and Runners. That was not our first idea. Heavy-only parcels are most of what we miss, so we expected to need Heavies. We tested several mixes. Two Heavies lowered the average by about 10 to 16 points, because a Heavy is slow and spends too long on each trip." |
 | 0:48 | Play from tick 0 at 2x | "Each drone keeps a full route: load, drops in order, charging and a final dock. Every tick we simulate wind drift, storm drain and no-fly zones with the engine's own rules, then try to improve the routes. We rank by the points an order is worth when it really arrives, minus the time and energy it costs." |
@@ -19,8 +19,8 @@ Rubric: strategy 35%, replay walkthrough 30%, unseen maps and edge cases 20%, cl
 
 | Time | On screen | Say |
 |---|---|---|
-| 1:05 | Gale Corridor, tick 91, D06_S selected | "Back to our Scout. Order O059 is critical, 3.4 kilos, due at tick 112. The storm covers the hub, and flying in a storm costs 2.4 times the energy." |
-| 1:20 | Step 92 to 99 | "It steps out of the storm first, then flies south." |
+| 1:05 | Gale Corridor, tick 91, D06_S selected | "Back to our Scout. Order O059 is critical, 3.4 kilos, due at tick 112. The edge of the storm is less than 5 units away. The direct route enters it, and flying in a storm costs 2.4 times the energy." |
+| 1:20 | Step 92 to 99 | "So the controller takes a small detour along the edge. It stays outside the storm the whole way, then flies south." |
 | 1:35 | Tick 100 | "Delivered at tick 100, twelve ticks early, with about 23 battery left." |
 | 1:45 | Step to 105 | "The planner chose Cape Point as the dock, not the hub it came from. It lands at tick 105 with 10 battery. So yes, it makes it, and the plan already included that landing before take-off." |
 | 2:00 | Compare: starter against skippers, final tick | "Same map, same engine. The starter ends at 176.90 with 8 crashes. Ours ends at 678.29 with none: 105 deliveries instead of 26." |

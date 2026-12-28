@@ -25,6 +25,9 @@ function need(ok, message) {
   if (!ok) throw new Error(message);
 }
 
+// Score parts are printed with toFixed, so each one must be a number.
+const scores = (c) => !!c && typeof c === 'object' && Object.values(c).every(num);
+
 export function parseReplay(text) {
   let raw;
   try {
@@ -35,13 +38,13 @@ export function parseReplay(text) {
   need(raw && Array.isArray(raw.frames), 'This JSON has no frames. Choose a file written by run.py --save-replay.');
   need(raw.map_size === 1000 && word(raw.scenario_id), 'The map size or scenario id is missing.');
   need(raw.frames.length > 0 && raw.frames.length <= 2000, 'The replay has no usable frames.');
-  need(num(raw.final_score?.total_score) && raw.final_score.components, 'The final score is missing.');
+  need(num(raw.final_score?.total_score) && scores(raw.final_score.components), 'The final score is missing or damaged.');
   need(list(raw.hubs, 40) && raw.hubs.length > 0 && raw.hubs.every((h) => point(h) && word(h.id)), 'Hub positions are missing.');
   need(list(raw.events, 50000) && raw.events.every((e) => e && word(e.type) && num(e.tick)), 'The event list is damaged.');
   const ids = raw.frames[0].drones?.map?.((d) => d?.id);
   need(ids?.length > 0 && ids.length <= 14 && ids.every(word), 'The drone list is damaged.');
   raw.frames.forEach((f, i) => {
-    const ok = f && f.tick === raw.frames[0].tick + i && num(f.score) && f.components && f.stats
+    const ok = f && f.tick === raw.frames[0].tick + i && num(f.score) && scores(f.components) && f.stats
       && num(f.wind?.vx) && num(f.wind?.vy)
       && list(f.drones, 14) && f.drones.length === ids.length
       && f.drones.every((d, j) => point(d) && d.id === ids[j] && num(d.battery) && num(d.max_battery) && d.max_battery > 0
@@ -126,7 +129,7 @@ export function positionAt(model, d, t, out) {
 }
 
 export function sameMap(a, b) {
-  return a.scenarioId === b.scenarioId && a.hubs.length === b.hubs.length
+  return a.scenarioId === b.scenarioId && a.raw.seed === b.raw.seed && a.T === b.T && a.hubs.length === b.hubs.length
     && a.hubs.every((h, i) => h.x === b.hubs[i].x && h.y === b.hubs[i].y);
 }
 

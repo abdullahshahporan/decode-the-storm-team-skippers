@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-28. Nothing is committed or pushed. Controller frozen: `candidate.py`, sha256 `3582b1a57627…`.
+Updated 2026-12-28. Controller frozen: `candidate.py`, sha256 `3582b1a57627…`.
 
 | Phase | State | Evidence |
 |---|---|---|
@@ -9,7 +9,7 @@ Updated 2026-12-28. Nothing is committed or pushed. Controller frozen: `candidat
 | 3 and 4. Build | Done | `candidate.py`, `desk/`, `tests/`, `tools/` |
 | 5. Break it | Done | Code review and 244 stress maps by two separate reviewers, confirmed bugs fixed |
 | 6. Optimise | Done | `evidence/final/bench.log` |
-| 7. Finish | Waiting for the team | Team code, video, upload |
+| 7. Finish | Waiting for the team | `DD-2026-0F0968C7.py` is ready. Video and upload are left |
 
 ## Final numbers
 
@@ -36,7 +36,7 @@ Set score = 0.70 mean + 0.30 minimum.
 | R11 CPU | Met on public, tuning and held-out maps. The heaviest stress maps pass 12 s when many runs share the machine | `check.log`, `bench.log` |
 | R12, R22 | Done | `tools/bench.py`, `evidence/final/bench.log` |
 | R13 Video | Script ready, recording is for the team | `VIDEO_SCRIPT.md` |
-| R14 Release | Script ready, not run: needs the team code | `tools/release.py` |
+| R14 Release | Done, READY TO SUBMIT | `DD-2026-0F0968C7.py`, same bytes as `candidate.py` |
 | R15, R16, R18 | Done | Replays in `evidence/replays/skippers` |
 | R17 Relays | Not built. Charging mid-trip with cargo is used instead | |
 | R23, R24 | Done | `node desk/check.mjs` |
@@ -50,9 +50,15 @@ Set score = 0.70 mean + 0.30 minimum.
 | Moving idle drones to other hubs | +1.8 ± 1.3, not proven |
 | Simulated annealing in the route search | +0.3 ± 2.5, not proven |
 | Larger battery reserves | No gain, no fewer crashes |
+| Exact storm radius (limit 4) | 244 stress maps: 585.4 against 585.9, zone hits 2 against 0. Not used |
+| The same plus recon checks on every tick (limit 5) | 586.1 against 585.9, crashes 2 against 1, zone hits 2 against 0. Not used |
+| Extra worth for loaded orders (limit 3) | Tuning maps only: +1.6 ± 3.5 at best, not proven. Not used |
 
 ## Known limits
 
 1. Parcels above 7.5 kg are never delivered. They hold 8 to 39% of the value per map.
 2. Maps where drops lie far from their hub score lowest (607 public, 487 on our hardest tuning map).
-3. A slower judging machine was not tested. An older Python may also be slower.
+3. A loaded order can be dropped from the plan and expire on board. It happened to 3 orders on the public maps (O027 on Valley Ops, O077 and O113 on Cold Chain Surge).
+4. The forecast storm radius is one tick early while a surge grows, and too large for about 5 ticks while it shrinks.
+5. A recon zone that is open for a single tick can be missed.
+6. A slower judging machine was not tested. An older Python may also be slower.

@@ -50,6 +50,11 @@ await test('parser accepts samples and rejects damage', () => {
   broken.frames[7].drones[0].x = 'left';
   assert.throws(() => parseReplay(JSON.stringify(broken)), /Frame 7/);
   assert.equal(sameMap(a, buildModel(parseReplay(read('pub_01_valley_ops')))), false);
+  const change = (edit) => { const r = JSON.parse(text); edit(r); return JSON.stringify(r); };
+  assert.equal(sameMap(a, buildModel(parseReplay(change((r) => { r.seed += 1; })))), false);
+  assert.equal(sameMap(a, buildModel(parseReplay(change((r) => { r.frames.length = 100; })))), false);
+  assert.throws(() => parseReplay(change((r) => { r.final_score.components.ontime_sla = 'high'; })), /final score/);
+  assert.throws(() => parseReplay(change((r) => { r.frames[5].components.ontime_sla = null; })), /Frame 5/);
 });
 await test('a crashed drone never moves', () => {
   const m = buildModel(parseReplay(read('pub_03_cold_chain_surge')));

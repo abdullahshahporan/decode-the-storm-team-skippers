@@ -26,6 +26,7 @@ let model = null; // run on the mission page
 let sel = null;
 let page = 'mission';
 let view = '3d';
+let chose3d = false;   // an explicit click on 3D is never overruled
 let following = false;
 let scene = null;
 let sceneError = '';
@@ -277,7 +278,7 @@ function setView(next) {
   dirty = true;
 }
 
-$('view-3d').addEventListener('click', () => setView('3d'));
+$('view-3d').addEventListener('click', () => { chose3d = true; setView('3d'); });
 $('view-2d').addEventListener('click', () => setView('2d'));
 $('cam-over').addEventListener('click', overview);
 $('cam-follow').addEventListener('click', () => setFollow(!following));
@@ -460,7 +461,7 @@ addEventListener('keydown', (e) => {
     o: overview,
     b: mark,
     2: () => setView('2d'),
-    3: () => setView('3d'),
+    3: () => { chose3d = true; setView('3d'); },
     Escape: () => select(null),
     '?': () => $('keys').showModal(),
   };
@@ -492,6 +493,10 @@ const frameStats = {
     if (this.slow >= 3 && quality === 'auto' && scene?.qualityName === 'high') {
       scene.setQuality('low');
       toast('Quality was lowered to keep the replay smooth. You can change it under Display.');
+      this.reset();
+    } else if (this.slow >= 3 && this.fps < 12 && quality === 'auto' && view === '3d' && !chose3d) {
+      setView('2d');
+      toast('3D is too slow on this computer, so the 2D map is shown. Press 3D to go back.');
       this.reset();
     }
   },
