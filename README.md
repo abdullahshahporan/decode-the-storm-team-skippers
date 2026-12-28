@@ -84,15 +84,15 @@ The test versions were temporary copies and are not in this repository. Earlier 
 
 The event allows AI and coding agents. We used Claude Code. The main agent wrote the controller and combined the work. It started seven subagents, each with one limited job:
 
-| Subagent | Job | Could change |
-|---|---|---|
-| Architect | Recommend a planning algorithm | Nothing |
-| Critic | Find gaps and risks in our problem brief | Nothing |
-| Bench builder | Build the map generator and benchmark | `tools/` and its tests |
-| Desk builder | Build the 3D replay desk | `desk/` |
-| Test writer | Write contract and policy tests | `tests/` |
-| Code reviewer | Look for bugs in the controller | Nothing in the project |
-| Stress tester | Try to break the controller on hard maps | Nothing in the project |
+| Subagent | Job |
+|---|---|
+| Architect | Recommend a planning algorithm |
+| Critic | Find gaps and risks in our problem brief |
+| Bench builder | Build the map generator and benchmark |
+| Desk builder | Build the 3D replay desk |
+| Test writer | Write contract and policy tests |
+| Code reviewer | Look for bugs in the controller |
+| Stress tester | Try to break the controller on hard maps |
 
 Only the main agent edited the controller. The reviewer and the stress tester worked separately from it. The bugs we confirmed from their reports were fixed, and maps that had failed became regression tests.
 
