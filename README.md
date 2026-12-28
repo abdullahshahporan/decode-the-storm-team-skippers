@@ -1,119 +1,113 @@
-# Decode the Storm — Participant Guide
+# Team Skippers: Decode the Storm
 
-**Decode December Final Round** · Engine `2.1.0` · 5 hours · 40 teams · AI & coding agents allowed · Top-3 podium selection
+Our entry for the Decode December final round. Team code `DD-2026-0F0968C7`.
 
-You draft and command a heterogeneous fleet of delivery drones across a `1000 x 1000` disaster zone for `240` simulated ticks. Your controller runs online against unseen, over-subscribed maps (`145–205` orders each) featuring wind shifts, wind-coupled surging storms, dynamic no-fly zones (NFZs), hub power blackouts, perishable cold-chain cargo, hub-to-hub relays, and passive reconnaissance zones.
+The controller commands a fleet of delivery drones for 240 ticks through wind, moving storms, no-fly zones and hub power cuts. It plans every route again on each tick, using a simulation of the coming weather.
 
-Do not modify files inside `skyfleet/` or `scenarios/`. Official evaluation runs only your single submitted `.py` file against the organizer's copy of the engine and scenario suite.
+- **Submitted file:** [DD-2026-0F0968C7.py](DD-2026-0F0968C7.py), one file, standard library only
+- **Public set score:** 653.68 (the starter bot scores 151.51)
+- **Safety on the public maps:** no crashes, no zone violations, no invalid actions
 
-## Setup and quickstart
+## Run it
 
-Requirements: Python 3.9 or newer (`numpy` is optional and pre-installed on the judging machine). The starter `bot.py` includes `from __future__ import annotations` so PEP 604 union syntax (`|`) works cleanly on Python 3.9+.
+Run from the project root. Python 3.9 or newer, no packages needed. On macOS or Linux use `python3` instead of `py`.
 
-Run commands from inside the `participant/` folder. On Windows use `py`; on macOS or Linux use `python3`.
+| Goal | Command |
+|---|---|
+| Play one map in the organizers' viewer | `py run.py --bot DD-2026-0F0968C7.py --scenario pub_01_valley_ops --view` |
+| Official check on all public maps | `py run.py --bot DD-2026-0F0968C7.py --check --all` |
+| Our 3D replay desk | `py desk/serve.py` |
+| Our tests | `py -m unittest discover -s tests` |
+| Scores on public, tuning and held-out maps | `py tools/bench.py --bot candidate.py --set all` |
 
-```bash
-# Run the starter controller on the first public scenario and open Viewer v2
-py run.py --scenario pub_01_valley_ops --view
+## How the controller works
 
-# Evaluate your controller across all four public scenarios
-py run.py --all
+1. **Fleet.** It drafts Runners and Scouts in turn until the budget is used.
+2. **Forecast.** Each tick it works out wind, storms and no-fly zones for the coming ticks from what the game shows.
+3. **Flight simulation.** Every flight is priced for time and battery with the engine's own movement rules. If a hazard is in the way, it tries paths around it.
+4. **Insertion.** Each new order goes into the drone route where it adds the most value.
+5. **Search.** It removes a few orders, or one drone's whole route, and inserts them again. The new plan is kept only if it is worth more. This is called large neighbourhood search (LNS).
+6. **Action.** Each drone does the first step of its route. The next tick starts again with fresh data.
 
-# Run AST security, CPU/wall-clock timing, fleet-draft, and determinism checks
-py run.py --check --all
-```
+The controller uses no trained model and has no map-specific rules. The search uses a fixed random seed and a work limit, so runs are repeatable.
 
-Useful flags for `run.py`:
-- `--bot path/to/my_bot.py` tests a different controller file instead of `bot.py`.
-- `--no-snapshots` hides the periodic tick table and prints only the final breakdown.
-- `--save-replay path/to/replay.json` writes the replay JSON directly to disk (useful for Compare Mode without launching `--view`).
+## Results
 
-## Event format and deliverables
+Set score = 0.70 × average + 0.30 × minimum.
 
-Each team submits **two** deliverables:
+| Maps | Starter bot | Our controller |
+|---|---:|---:|
+| Public (4) | 151.51 | **653.68** |
+| Tuning maps (20, made by us) | 126.73 | 605.26 |
+| Held-out maps (12, made by us) | 128.68 | 610.45 |
 
-1. **Single Python controller file (`<team_code>.py`)** defining `class SkyFleetController` with `__init__(self, config)`, `decide(self, state)`, and optional `select_fleet(self, config)`.
-2. **Explanatory Video (3–5 minutes)** walking through your design, replays, and trade-offs (use your own voice or clear written captions — **no AI-generated voiceovers**). Tip: press `V` in Viewer v2 to enter Video Presentation Mode while recording.
+Public maps one by one: 699.12, 678.29, 709.48 and 607.32. We do not know the scores on the private maps. Logs are in [evidence/final](evidence/final).
 
-> [!NOTE]
-> Follow the official event announcement for submission portal upload URL, assigned `<team_code>` prefix, and video file format/size limit.
+We also ran 244 harder stress maps: average 585.9, 1 crash and no zone violations.
 
-### Final Round composite score (uncapped above 1000)
+## Algorithms we tried, and why they did not help
 
-```text
-Private Final = 0.70 * Avg(7 private scenarios) + 0.30 * Min(7 private scenarios)
-Public Final  = 0.70 * Avg(4 public scenarios)  + 0.30 * Min(4 public scenarios)
-Video Score   = video_score_100 * 10.0          (weighted at 30%, max 300.0 pts)
+We listed several well-known algorithms and tested the ones that fit most easily into our planner. Each was compared with the current controller on the same 64 maps: 4 public, 20 tuning and 40 generated stress maps. The current average is 654.27.
 
-Composite     = 0.60 * Private Final + 0.10 * Public Final + 0.30 * (video_score_100 * 10.0)
-```
+| Change | Average score change (± standard error) | Why we think it did not help |
+|---|---:|---|
+| Regret-2 insertion, in about half of the search tries | +0.04 ± 1.25 | It picks a better order for inserting parcels. Our search already removes and reinserts parcels many times per tick, so it reaches equally good routes without it |
+| 2-opt between drones plus or-opt, together | +0.36 ± 1.55 | They swap and reorder stops. A route has at most 6 drops per hub stop, and the search already tries every position for each parcel it inserts |
+| Worst removal, one part of ALNS | −0.22 ± 1.22 | It removes the least useful parcels first. Our search already removes related parcels or a whole route, and this found nothing better |
+| Docking where more orders are expected | +0.87 ± 1.45 | Past orders say little about where the next one appears, and the empty flight costs battery |
+| One Heavy drone, usually in place of a Runner | −5.46 ± 2.91 | It is slow (speed 22 against 32) and each long trip carries few parcels. It helped on maps where our drones were often idle and hurt on busy ones. We cannot tell which kind a map is when we draft the fleet |
 
-Scenario scores have a `1000` base plus up to `+60.0` uncapped `early_bonus` (no hard `1000` clamp), and pass through uncapped into the Final Round composite.
+The scores are measured. The reasons are our reading of them, supported by one more test: giving the search twice as much work added only +1.1 ± 2.6 points. So the route search is already close to its limit, and another route algorithm finds almost the same plan. Most of the value we still miss is in parcels above 7.5 kg, which better routing cannot deliver without a Heavy drone.
 
-| Pillar | Weight | Base composite points |
-| :--- | :---: | :---: |
-| Private hidden scenarios (7 maps) | `60%` | `600.0` (uncapped with `early_bonus`) |
-| Public scenarios (4 maps) | `10%` | `100.0` (uncapped with `early_bonus`) |
-| Explanatory video (3–5 min) | `30%` | `300.0` |
+None of the changes gave a proven gain, so we kept the simpler controller.
 
-### Video rubric (`100%` video score = `30%` of Final Round)
+We considered these but **did not test** them:
 
-| Criterion | Video weight | Final Round weight | What judges evaluate |
-| :--- | :---: | :---: | :--- |
-| Strategy & Trade-offs | `35%` | `10.5%` | Why you chose your fleet composition, routing, energy, and prioritization design over alternatives |
-| Replay Walkthrough | `30%` | `9.0%` | Clear walkthrough of real recorded runs showing key decisions, hazards, and score outcomes |
-| Generalization & Edge Cases | `20%` | `6.0%` | How your controller adapts to unseen maps, tight budgets, storms, NFZs, power blackouts, relays, perishables, and hidden orders |
-| Clarity & Honest Limitations | `15%` | `4.5%` | Concise presentation, transparent credit/AI workflow summary, and candid failure modes or remaining weaknesses |
+| Algorithm | Why we left it out |
+|---|---|
+| Hungarian assignment | It matches one order to one drone. Our drones carry several parcels per trip, and the search already handles that |
+| A* path finding | Flights already go around hazards with simulated detour points. Allowing one more detour point gave +1.1 ± 3.3, so we expected little from a full path search |
+| PSO, GA or CMA-ES tuning | We tuned the settings by hand, one at a time, and nearby values scored about the same. Automatic tuning could also fit our own maps too closely |
+| Linear or machine learning model | The planner already uses the real scoring rules, and we had no data from the private maps to train on |
 
-**No AI-generated voiceovers:** Narrate your video with your own voice or use clear written captions.
+The test versions were temporary copies and are not in this repository. Earlier experiments are in [workplan/STATUS.md](workplan/STATUS.md).
 
-### Scenario score overview (1000 base + up to +60 bonus, uncapped)
+## Known limits
 
-| Component | Max points | Summary |
-| :--- | :---: | :--- |
-| `delivery_value` | `450` | Priority-weighted reward scaled by perishable freshness |
-| `ontime_sla` | `250` | Priority-weighted freshness reward delivered on or before `deadline_tick` |
-| `energy_efficiency` | `175` | Asymptotic curve `eff_raw / (eff_raw + 32.0)` scaled by delivery coverage |
-| `fleet_safety` | `125` | Penalizes crashes, active NFZ violations, and invalid actions |
-| `early_bonus` | `+60` | Uncapped early-turnaround bonus for on-time `CRITICAL` and `URGENT` deliveries |
+- Parcels above 7.5 kg are never delivered, because the fleet has no Heavy drone.
+- Maps with drops far from their hub score lowest.
+- A loaded order can sometimes be dropped from the plan and expire on board. This happened to 3 orders on the public maps.
+- Hub-to-hub relays are not built.
+- One stress map with very strong wind still causes a crash.
 
-If your controller raises an exception, returns an invalid fleet draft (`DRAFT_INVALID`), or exceeds a runtime limit on a scenario, it scores `0.0` on that scenario only while keeping valid scores from the remaining scenarios.
+## How we used AI
 
-## Rules at a glance
+The event allows AI and coding agents. We used Claude Code. The main agent wrote the controller and combined the work. It started seven subagents, each with one limited job:
 
-| Allowed | Not allowed |
-| :--- | :--- |
-| Edit `bot.py` and organize helpers inside that single `.py` file | Modify `skyfleet/` or `scenarios/` (ignored during judging) |
-| Use AI assistants, coding agents, and local tuning scripts | Import disallowed modules (`os`, `sys`, `subprocess`, `socket`, `requests`, etc.) |
-| Import allowed stdlib modules, `numpy`, and `skyfleet.helpers` | Call `open()`, `eval()`, `exec()`, `compile()`, `dir()`, or access dunders/frames |
-| Use `getattr(obj, "normal_attr")` with a constant string name | Use dynamic `getattr(obj, var)`, dunder `getattr`, or alias `getattr` |
-| Use `random.Random(seed)` with a fixed seed in `__init__` | Submit multiple files or share/copy another team's submission |
+| Subagent | Job | Could change |
+|---|---|---|
+| Architect | Recommend a planning algorithm | Nothing |
+| Critic | Find gaps and risks in our problem brief | Nothing |
+| Bench builder | Build the map generator and benchmark | `tools/` and its tests |
+| Desk builder | Build the 3D replay desk | `desk/` |
+| Test writer | Write contract and policy tests | `tests/` |
+| Code reviewer | Look for bugs in the controller | Nothing in the project |
+| Stress tester | Try to break the controller on hard maps | Nothing in the project |
 
-## Folder layout
+Only the main agent edited the controller. The reviewer and the stress tester worked separately from it. The bugs we confirmed from their reports were fixed, and maps that had failed became regression tests.
 
-- `bot.py` — starter controller file (`class SkyFleetController`).
-- `run.py` — local runner, replay exporter (`--save-replay`), Viewer v2 launcher (`--view`), and pre-submission checker (`--check`).
-- `skyfleet/` — deterministic v2.1 engine (`2.1.0`), helpers, scorer, validator, and AST security sandbox.
-- `scenarios/` — four public scenarios: `pub_01_valley_ops`, `pub_02_gale_corridor`, `pub_03_cold_chain_surge`, `pub_04_frontier_relay`.
-- `viewer/index.html` — offline Viewer v2 replay console with biomes, sprites, fleet roster, layer toggles, Compare Mode, and Video Presentation Mode.
-- `docs/` — complete API, physics, scoring, and tooling reference guides.
+The team set the goals and limits, and decided what to publish. No AI runs inside the submitted controller.
 
-## Submission checklist
+## Folders
 
-1. Keep all controller code in one file named `<team_code>.py` defining `class SkyFleetController`.
-2. Run `py run.py --bot <team_code>.py --check --all` and confirm all checks pass with zero errors and deterministic replays.
-3. Verify your runtime stays inside the judging limits:
-   - `__init__` + `select_fleet`: `<= 5,000 ms` CPU time
-   - Total `decide()` per scenario: `<= 30,000 ms` CPU time (`125 ms/tick` average)
-   - Single-tick wall-clock cap: `<= 2,000 ms`
-4. Only import from: `__future__`, `math`, `heapq`, `collections`, `itertools`, `statistics`, `random`, `dataclasses`, `typing`, `functools`, `bisect`, `copy`, `enum`, `json`, `numpy` (excluding `ctypeslib`, `f2py`, `distutils`, `testing`, and `npyio`), and `skyfleet.helpers` (via `from skyfleet.helpers import ...` or `import skyfleet.helpers as h`).
-5. Prepare and upload your 3–5 minute explanatory video before the submission deadline.
+| Path | Content |
+|---|---|
+| `DD-2026-0F0968C7.py` | The submission, same bytes as `candidate.py` |
+| `candidate.py` | Working copy of the controller |
+| `desk/` | Offline 3D replay desk |
+| `tests/`, `tools/` | Tests, map generator, benchmark, release script |
+| `evidence/` | Logs and replays |
+| `workplan/` | Problem brief, design, status, video script |
+| `skyfleet/`, `scenarios/`, `viewer/`, `docs/`, `run.py`, `bot.py` | From the organizers. The engine and maps are unchanged |
 
-> [!NOTE]
-> The markdown guides below are the authoritative reference for Decode the Storm.
-
-## Reference guides
-
-- [API reference](docs/API_REFERENCE.md) — `SkyFleetController` contract, `select_fleet()`, `config`, `state`, all 6 actions, `skyfleet.helpers`, sandbox rules, and invalid-action rules.
-- [Rules and scoring](docs/RULES_AND_SCORING.md) — tick order, 3 drone classes, exact physics & hazard rules (blackouts, wind-coupled surging storms), perishable freshness, passive recon, worked score example, and scenario overview.
-- [Debugging and tooling](docs/DEBUGGING_AND_TOOLING.md) — `run.py` CLI, Viewer v2 features & keyboard shortcuts, Video Presentation Mode (`V`), Compare Mode, `debug_label` tags, and troubleshooting FAQ.
+The organizers' original README is now [docs/PARTICIPANT_GUIDE.md](docs/PARTICIPANT_GUIDE.md).
