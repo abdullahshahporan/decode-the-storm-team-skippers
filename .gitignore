@@ -3,3 +3,12 @@
 viewer/replay.json
 .DS_Store
 Thumbs.db
+
+# Local tools and planning notes, not part of the entry
+.claude/
+CLAUDE.md
+.graphifyignore
+graphify-out/
+.playwright-cli/
+support/
+desk/sample/starter runners only/

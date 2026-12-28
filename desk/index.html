@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay desk</title>
+<link rel="stylesheet" href="desk.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-page="mission">
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6 3.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 20 20"><path d="M5 3.5h3.6v13H5zM11.4 3.5H15v13h-3.6z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></symbol>
+  <symbol id="i-start" viewBox="0 0 20 20"><path d="M5 4.5v11M15 4.5 9.5 10l5.5 5.5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 20 20"><path d="M4 10h12"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 20 20"><path d="M5.5 3.5h9v13L10 13l-4.5 3.5z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 20 20"><path d="M3 16V4.5h5l1.8 2H17V16z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 20 20"><path d="m10 3 6.5 3.3v7.4L10 17l-6.5-3.3V6.3zM3.5 6.3 10 9.7l6.5-3.4M10 9.7V17"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.7"/><path d="m5.3 5.3 9.4 9.4"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 20 20"><path d="M10 3.5 17 16H3zM10 8.5v3.5M10 14v.2"/></symbol>
+  <symbol id="i-power" viewBox="0 0 20 20"><path d="M11 2.5 5 11h4.5L8.5 17.5 15 9h-4.5z"/></symbol>
+  <symbol id="i-storm" viewBox="0 0 20 20"><path d="M10 10c0-2 3-2 3 .5S9.5 15 7 12.5 6 5.5 10.5 5 17 9 16.5 12M10 10c0 1.5-1.5 1.5-2 .5"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 20 20"><path d="M4 7h12l-3-3M16 13H4l3 3"/></symbol>
+  <symbol id="craft-scout" viewBox="0 0 32 32"><path d="m8 8 16 16M24 8 8 24"/><circle cx="8" cy="8" r="4"/><circle cx="24" cy="8" r="4"/><circle cx="8" cy="24" r="4"/><circle cx="24" cy="24" r="4"/><path d="M16 9.5 18.5 16 16 22.5 13.5 16z" fill="currentColor"/></symbol>
+  <symbol id="craft-runner" viewBox="0 0 32 32"><path d="m8 8 16 16M24 8 8 24" stroke-width="2.6"/><circle cx="7.5" cy="7.5" r="5"/><circle cx="24.5" cy="7.5" r="5"/><circle cx="7.5" cy="24.5" r="5"/><circle cx="24.5" cy="24.5" r="5"/><rect x="11.5" y="9" width="9" height="14" rx="2" fill="currentColor"/></symbol>
+  <symbol id="craft-heavy" viewBox="0 0 32 32"><path d="M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11" stroke-width="2.4"/><circle cx="16" cy="5" r="3.7"/><circle cx="16" cy="27" r="3.7"/><circle cx="6.5" cy="10.5" r="3.7"/><circle cx="25.5" cy="10.5" r="3.7"/><circle cx="6.5" cy="21.5" r="3.7"/><circle cx="25.5" cy="21.5" r="3.7"/><path d="M12.5 10h7l3.5 6-3.5 6h-7L9 16z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="bar">
+  <p class="brand"><svg class="craft" aria-hidden="true"><use href="#craft-heavy"/></svg>Replay desk</p>
+  <nav aria-label="Pages">
+    <button type="button" data-page="mission" aria-current="page">Mission</button>
+    <button type="button" data-page="compare">Compare</button>
+    <button type="button" data-page="plan">Plan</button>
+  </nav>
+  <div class="bar-end">
+    <label class="pick"><span class="sr">Replay</span><select id="replay"><option value="">Loading replays</option></select></label>
+    <button type="button" id="empty-open" class="open"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Open file</span></button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button type="button" id="keys-open">Keys</button>
+  </div>
+</header>
+
+<main>
+  <section id="mission" aria-label="Mission">
+    <div id="stage" class="stage" data-view="3d" aria-busy="true">
+      <canvas id="map2d" role="img" aria-label="Map of the replay at the current tick. The Fleet and Events tabs hold the same facts as text."></canvas>
+      <div id="labels" class="labels" aria-hidden="true"></div>
+      <div id="hud" class="hud" hidden>
+        <h1 id="hud-name"></h1>
+        <p id="hud-meta" class="hud-meta"></p>
+        <dl class="hud-score">
+          <div><dt>Final score</dt><dd id="hud-final" class="num"></dd></div>
+          <div class="live"><dt>Live score</dt><dd id="hud-live" class="num"></dd></div>
+          <div class="live"><dt>Wind</dt><dd class="num"><svg id="hud-arrow" class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span id="hud-wind"></span></dd></div>
+        </dl>
+        <ul id="hud-now" class="hud-now" aria-label="Hazards now"></ul>
+      </div>
+      <div class="views">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" id="view-3d" aria-pressed="true">3D</button>
+          <button type="button" id="view-2d" aria-pressed="false">2D</button>
+        </div>
+        <div class="seg" role="group" aria-label="Camera">
+          <button type="button" id="cam-over">Overview</button>
+          <button type="button" id="cam-follow" aria-pressed="false">Follow</button>
+        </div>
+        <details id="display" class="display">
+          <summary>Display</summary>
+          <div class="display-body">
+            <label><input type="checkbox" id="layer-labels" checked>Labels</label>
+            <label><input type="checkbox" id="layer-trails" checked>Trails</label>
+            <label><input type="checkbox" id="layer-orders" checked>Orders</label>
+            <label><input type="checkbox" id="layer-wind" checked>Wind streaks</label>
+            <label class="line">Quality<select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low</option></select></label>
+            <p id="fps" class="num muted"></p>
+          </div>
+        </details>
+      </div>
+      <details class="legend">
+        <summary>Legend</summary>
+        <ul>
+          <li><i class="lg box"></i>Standard order</li>
+          <li><i class="lg diamond"></i>Urgent order</li>
+          <li><i class="lg tri"></i>Critical order</li>
+          <li><i class="lg cold"></i>Cold cargo</li>
+          <li><i class="lg ours"></i>On board, or our fleet</li>
+          <li><i class="lg late"></i>Past its deadline</li>
+          <li><i class="lg nfz"></i>No-fly zone, closed</li>
+          <li><i class="lg warn"></i>No-fly zone, warning</li>
+          <li><i class="lg storm"></i>Storm edge</li>
+          <li><i class="lg recon"></i>Recon zone</li>
+        </ul>
+        <p class="muted">Height, terrain and buildings are scenery. Positions and zones are recorded data.</p>
+      </details>
+      <div id="loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span><span id="loading-text">Finding replays</span></div>
+      <div id="empty" class="empty" hidden>
+        <h2>No replay to show yet</h2>
+        <p>Save one with run.py, then reload this page. You can also drop a replay file here.</p>
+        <code>py run.py --bot bot.py --scenario pub_01_valley_ops --save-replay evidence/replays/starter/pub_01_valley_ops.json</code>
+      </div>
+    </div>
+
+    <aside class="side" aria-label="Inspector">
+      <section id="selection" class="selection" aria-live="off" hidden>
+        <header>
+          <div><h2 id="sel-title"></h2><p id="sel-kind" class="muted"></p></div>
+          <button type="button" id="sel-follow">Follow</button>
+          <button type="button" id="sel-close" class="ghost" aria-label="Clear selection"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button>
+        </header>
+        <dl id="sel-facts" class="facts num"></dl>
+        <div id="sel-cargo" class="chips"></div>
+      </section>
+      <div class="tabs" role="tablist" aria-label="Replay data">
+        <button type="button" role="tab" id="tab-fleet" aria-controls="p-fleet" aria-selected="true">Fleet</button>
+        <button type="button" role="tab" id="tab-events" aria-controls="p-events" aria-selected="false" tabindex="-1">Events</button>
+        <button type="button" role="tab" id="tab-score" aria-controls="p-score" aria-selected="false" tabindex="-1">Score</button>
+        <button type="button" role="tab" id="tab-marks" aria-controls="p-marks" aria-selected="false" tabindex="-1">Marks<span id="mark-count"></span></button>
+      </div>
+      <div id="p-fleet" class="panel" role="tabpanel" aria-labelledby="tab-fleet"><div id="roster"></div></div>
+      <div id="p-events" class="panel" role="tabpanel" aria-labelledby="tab-events" hidden>
+        <div class="filters">
+          <select id="event-type" aria-label="Event type"></select>
+          <label><input type="checkbox" id="event-mine" disabled>Selected drone only</label>
+        </div>
+        <div id="events" class="events"></div>
+      </div>
+      <div id="p-score" class="panel" role="tabpanel" aria-labelledby="tab-score" hidden>
+        <table class="score">
+          <thead><tr><th scope="col">Component</th><th scope="col">Live</th><th scope="col">Final</th><th scope="col">Max</th></tr></thead>
+          <tbody id="score-table"></tbody>
+          <tfoot><tr><th scope="row">Total</th><td id="live-total" class="num"></td><td id="final-total" class="num strong"></td><td></td></tr></tfoot>
+        </table>
+        <p class="muted note">The final score is the result. The live score can fall, because every new order raises the possible total.</p>
+        <dl id="final-facts" class="facts num"></dl>
+      </div>
+      <div id="p-marks" class="panel" role="tabpanel" aria-labelledby="tab-marks" hidden>
+        <form id="mark-form" class="filters">
+          <input id="mark-note" type="text" maxlength="300" placeholder="Note for this tick" aria-label="Note for this tick">
+          <button type="submit">Add</button>
+        </form>
+        <ul id="marks" class="marks"></ul>
+        <button type="button" id="mark-export" class="wide" disabled>Export bookmarks as JSON</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="compare" aria-label="Compare" hidden>
+    <div class="cmp-head">
+      <label>Run A<select id="cmp-pick-a"></select></label>
+      <button type="button" id="cmp-swap" aria-label="Swap runs"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg></button>
+      <label>Run B<select id="cmp-pick-b"></select></label>
+    </div>
+    <p id="cmp-message" class="cmp-message" role="status"></p>
+    <div id="cmp-body" class="cmp-body" hidden>
+      <figure>
+        <figcaption><b class="key-a">Run A</b><span id="cmp-live-a" class="num"></span><span id="cmp-fleet-a" class="muted"></span></figcaption>
+        <canvas id="cmp-a" role="img" aria-label="Map of run A"></canvas>
+      </figure>
+      <figure>
+        <figcaption><b class="key-b">Run B</b><span id="cmp-live-b" class="num"></span><span id="cmp-fleet-b" class="muted"></span></figcaption>
+        <canvas id="cmp-b" role="img" aria-label="Map of run B"></canvas>
+      </figure>
+      <div class="cmp-gap">
+        <h2>Score gap, B minus A <span id="cmp-lead" class="muted num"></span></h2>
+        <canvas id="cmp-gap" role="img" aria-label="Live score of run B minus run A over time. The table beside it lists the final components."></canvas>
+      </div>
+      <table class="cmp-table">
+        <thead><tr><th scope="col">Final</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Gap</th></tr></thead>
+        <tbody id="cmp-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="plan" aria-label="Plan" hidden>
+    <div class="plan-col">
+      <h1>Fleet budget</h1>
+      <div class="plan-inputs">
+        <label class="field">Map<select id="plan-map"></select></label>
+        <label class="field">Budget in credits<input id="plan-budget" type="text" inputmode="numeric" autocomplete="off"></label>
+        <button type="button" id="plan-use">Use fleet from open replay</button>
+      </div>
+      <ul id="plan-classes" class="plan-classes"></ul>
+      <div id="plan-bar" class="plan-bar" aria-hidden="true"></div>
+      <p class="plan-total"><output id="plan-cost" class="num"></output><span id="plan-size" class="muted num"></span></p>
+      <p id="plan-verdict" class="verdict" role="status"></p>
+    </div>
+    <div class="plan-col score">
+      <div class="plan-top"><h1>Competition score</h1><span id="score-fill" class="chips"></span><button type="button" id="score-clear" class="ghost">Clear</button></div>
+      <h2>Public maps</h2>
+      <div id="score-public" class="grid4"></div>
+      <h2>Private maps, only if you know them</h2>
+      <div id="score-private" class="grid4"></div>
+      <div id="score-video" class="grid4"></div>
+      <dl class="results">
+        <div><dt>Public set</dt><dd id="set-public" class="num"></dd><dd id="set-public-note" class="muted num"></dd></div>
+        <div><dt>Private set</dt><dd id="set-private" class="num"></dd><dd id="set-private-note" class="muted num"></dd></div>
+        <div class="main"><dt>Composite</dt><dd id="set-total" class="num"></dd><dd id="set-total-note" class="muted num"></dd></div>
+      </dl>
+      <p id="score-tip" class="muted"></p>
+    </div>
+  </section>
+</main>
+
+<footer id="transport" class="transport" aria-label="Playback">
+  <div class="controls">
+    <button type="button" id="t-start" aria-label="Go to start"><svg class="icon" aria-hidden="true"><use href="#i-start"/></svg></button>
+    <button type="button" id="t-prev" aria-label="Back one tick"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <button type="button" id="t-play" class="primary" aria-label="Play" data-playing="false"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <button type="button" id="t-next" aria-label="Forward one tick"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <p class="tick num"><span class="muted">Tick</span> <b id="t-tick">0</b> <span id="t-last" class="muted"></span></p>
+    <label class="speed"><span>Speed</span><select id="t-speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option><option value="8">8x</option></select></label>
+    <button type="button" id="t-mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg><span>Bookmark</span></button>
+  </div>
+  <div id="timeline" class="timeline">
+    <canvas aria-hidden="true"></canvas>
+    <input type="range" min="0" max="239" value="0" step="1" aria-label="Replay tick" disabled>
+    <div class="tip num" hidden></div>
+  </div>
+</footer>
+
+<div id="drop" class="drop" hidden><p>Drop the replay file to open it</p></div>
+<div id="toast" class="toast" role="alert" hidden><span id="toast-text"></span><button type="button" id="toast-close" class="ghost" aria-label="Dismiss"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button></div>
+<dialog id="keys" aria-labelledby="keys-title">
+  <h2 id="keys-title">Keyboard</h2>
+  <dl class="facts">
+    <dt><kbd>Space</kbd></dt><dd>Play or pause</dd>
+    <dt><kbd>Left</kbd> <kbd>Right</kbd></dt><dd>One tick, with Shift ten</dd>
+    <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First or last tick</dd>
+    <dt><kbd>F</kbd></dt><dd>Follow the selected drone</dd>
+    <dt><kbd>O</kbd></dt><dd>Overview camera</dd>
+    <dt><kbd>2</kbd> <kbd>3</kbd></dt><dd>2D map or 3D view</dd>
+    <dt><kbd>B</kbd></dt><dd>Bookmark this tick</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Clear the selection</dd>
+  </dl>
+  <form method="dialog"><button class="wide">Close</button></form>
+</dialog>
+<noscript><p class="noscript">The replay desk needs JavaScript to draw the replay.</p></noscript>
+</body>
+</html>

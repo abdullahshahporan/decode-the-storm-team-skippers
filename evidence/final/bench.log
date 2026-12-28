@@ -1,0 +1,132 @@
+
+=== bot (sha256 6449cb6ccfba) ===
+map                           score  value    sla    eff   safe early   deliv  cr nfz  inv rec    cpu   tick  fleet
+pub_01_valley_ops            200.95   99.0   49.8   48.5    0.0   3.7  28/145   9   0    0 0/0      0    0.6  S:4 R:3 H:2 ($950/$1000, draft)
+pub_02_gale_corridor         176.90   89.2   43.4   40.5    0.0   3.8  26/155   8   0    0 1/1      0    0.2  S:3 R:3 H:3 ($1020/$1050, draft)
+pub_03_cold_chain_surge      215.88  102.5   42.6   65.8    0.0   5.0  38/160   9   0    0 1/1     16    0.6  S:4 R:3 H:2 ($950/$1000, draft)
+pub_04_frontier_relay        100.22   52.1   22.3   25.2    0.0   0.6  15/145  10   0    0 1/1      0    0.1  S:4 R:3 H:3 ($1100/$1100, draft)
+tune_01_tight_budget         135.97   66.5   35.6   30.8    0.0   3.0  20/147   7   0    0 1/1      0    0.1  S:3 R:3 H:2 ($870/$900, draft)
+tune_02_heavy_cargo          248.60  114.8   54.8   72.8    0.0   6.2  51/198   6   4    0 1/1      0    0.3  S:4 R:3 H:2 ($950/$1000, draft)
+tune_03_pad_contention       201.27  100.0   44.3   53.6    0.0   3.4  35/160   8   7    0 1/1      0    0.3  S:4 R:3 H:2 ($950/$950, draft)
+tune_04_blackout_heavy       159.59   80.8   36.9   37.6    0.0   4.2  27/179  10   0    0 1/1      0    0.3  S:3 R:4 H:3 ($1130/$1150, draft)
+tune_05_relay                 32.69   15.7    8.7    7.2    0.0   1.2   8/198   9   0    0 0/1      0    0.1  S:4 R:3 H:2 ($950/$950, draft)
+tune_06_strong_gale          258.13  124.4   55.8   74.1    0.0   3.9  50/180   8   2    0 0/0     16    0.2  S:3 R:4 H:3 ($1130/$1150, draft)
+tune_07_multi_recon          123.82   59.9   31.0   29.4    0.0   3.5  23/173   9   0    0 3/3      0    0.1  S:3 R:3 H:3 ($1020/$1050, draft)
+tune_08_dense_hubs           179.77   88.6   43.9   43.7    0.0   3.6  32/192   9   0    0 0/0      0    0.1  S:4 R:3 H:2 ($950/$1000, draft)
+tune_09_cold_chain           243.13  114.4   54.0   70.3    0.0   4.4  46/185   9   5    0 0/0      0    0.3  S:4 R:3 H:2 ($950/$1000, draft)
+tune_10_mixed                151.48   73.0   37.0   37.8    0.0   3.6  25/145   9   8    0 0/1     16    0.1  S:4 R:3 H:2 ($950/$1000, draft)
+tune_11_tight_budget         128.36   62.3   31.5   31.4    0.0   3.2  20/157   7   4    0 0/1      0    0.2  S:2 R:3 H:2 ($790/$850, draft)
+tune_12_heavy_cargo          165.68   79.0   37.5   45.5    0.0   3.6  30/149   7   0    0 0/2      0    0.2  S:3 R:3 H:3 ($1020/$1050, draft)
+tune_13_pad_contention       170.22   87.3   39.8   38.6    0.0   4.5  32/193   8   0    0 0/1      0    0.1  S:4 R:3 H:2 ($950/$1000, draft)
+tune_14_blackout_heavy       246.39  114.7   56.6   69.6    0.0   5.5  47/194   9   4    0 0/1      0    0.1  S:4 R:3 H:2 ($950/$950, draft)
+tune_15_relay                101.43   45.0   23.4   30.9    0.0   2.1  17/147   9   0    0 1/1      0    0.1  S:4 R:3 H:2 ($950/$1000, draft)
+tune_16_strong_gale          116.36   61.3   27.2   25.1    0.0   2.7  21/155   9   0    0 1/2      0    0.2  S:3 R:3 H:3 ($1020/$1050, draft)
+tune_17_multi_recon          262.69  125.7   60.9   70.9    0.0   5.2  47/172   8   0    0 2/3      0    0.3  S:3 R:4 H:3 ($1130/$1150, draft)
+tune_18_dense_hubs           142.77   70.3   26.6   44.0    0.0   1.8  28/148   9   8    0 0/1      0    0.1  S:3 R:4 H:3 ($1130/$1150, draft)
+tune_19_cold_chain           194.86   91.5   43.1   56.0    0.0   4.2  34/164   9   0    0 2/2      0    0.2  S:4 R:3 H:2 ($950/$1000, draft)
+tune_20_mixed                 77.37   39.8   13.2   23.7    0.0   0.7  17/161   8   0    0 0/1      0    0.1  S:3 R:3 H:3 ($1020/$1050, draft)
+hold_01_tight_budget         149.17   70.5   33.6   42.9    0.0   2.0  28/176   6   5    0 2/2     16    0.1  S:2 R:3 H:2 ($790/$850, draft)
+hold_02_heavy_cargo          162.87   76.8   39.2   42.0    0.0   4.9  35/185   6   0    0 0/2      0    0.1  S:4 R:3 H:2 ($950/$950, draft)
+hold_03_pad_contention       146.67   75.6   35.1   32.3    0.0   3.6  28/193   9   7    0 1/1      0    0.1  S:4 R:3 H:2 ($950/$1000, draft)
+hold_04_blackout_heavy       118.25   60.5   30.3   24.3    0.0   3.1  22/193   9   4    0 2/2     16    0.1  S:4 R:3 H:2 ($950/$1000, draft)
+hold_05_relay                 60.83   31.5   17.5   10.3    0.0   1.5  10/154  10   0    0 0/1     16    0.1  S:4 R:3 H:3 ($1100/$1100, draft)
+hold_06_strong_gale          209.33  103.8   54.3   46.8    0.0   4.4  34/181   8   0    0 0/0     16    0.2  S:3 R:3 H:3 ($1020/$1050, draft)
+hold_07_multi_recon          284.88  136.3   60.8   83.0    0.0   4.8  51/167   7   0    0 3/3     16    0.1  S:4 R:3 H:2 ($950/$950, draft)
+hold_08_dense_hubs           161.64   74.8   33.9   49.9    0.0   3.0  35/155  10  10    0 0/1      0    0.1  S:4 R:3 H:3 ($1100/$1100, draft)
+hold_09_cold_chain            92.11   47.1   20.8   22.7    0.0   1.6  20/183   9   0    0 1/1     16    0.1  S:4 R:3 H:2 ($950/$1000, draft)
+hold_10_mixed                257.73  120.2   56.3   76.1    0.0   5.1  49/184   9   8    0 1/1      0    0.1  S:3 R:4 H:3 ($1130/$1150, draft)
+hold_11_tight_budget         103.13   45.6   22.8   33.0    0.0   1.7  20/171   7   0    0 1/1     16    0.1  S:2 R:3 H:2 ($790/$850, draft)
+hold_12_heavy_cargo          146.48   74.3   31.8   36.7    0.0   3.7  26/152   8   9    0 1/2      0    0.4  S:4 R:3 H:3 ($1100/$1100, draft)
+public (4): mean 173.49  min 100.22  SET 151.51 | crashes 36  nfz 0  invalid 0  failed 0 | max CPU 16 ms  max init 0 ms  max tick 0.6 ms
+  tune (20): mean 167.03  min 32.69  SET 126.73 | crashes 167  nfz 42  invalid 0  failed 0 | max CPU 16 ms  max init 16 ms  max tick 0.3 ms
+  hold (12): mean 157.76  min 60.83  SET 128.68 | crashes 98  nfz 43  invalid 0  failed 0 | max CPU 16 ms  max init 0 ms  max tick 0.4 ms
+   all (36): mean 164.66  min 32.69  SET 125.07 | crashes 301  nfz 85  invalid 0  failed 0 | max CPU 16 ms  max init 16 ms  max tick 0.6 ms
+
+=== candidate (sha256 3582b1a57627) ===
+map                           score  value    sla    eff   safe early   deliv  cr nfz  inv rec    cpu   tick  fleet
+pub_01_valley_ops            699.12  295.8  161.5  100.2  125.0  16.7  96/145   0   0    0 0/0   4438   70.9  S:5 R:5 H:0 ($950/$1000, draft)
+pub_02_gale_corridor         678.29  281.4  153.9  101.9  125.0  16.0 105/155   0   0    0 1/1   5719  107.4  S:6 R:5 H:0 ($1030/$1050, draft)
+pub_03_cold_chain_surge      709.48  305.6  162.0  102.5  125.0  14.4 115/160   0   0    0 1/1   6922   99.7  S:5 R:5 H:0 ($950/$1000, draft)
+pub_04_frontier_relay        607.32  236.4  129.1  106.1  125.0  10.8  72/145   0   0    0 1/1   8719   89.6  S:5 R:6 H:0 ($1060/$1100, draft)
+tune_01_tight_budget         688.24  293.4  154.2  100.9  125.0  14.7 104/147   0   0    0 1/1   6797  106.1  S:4 R:5 H:0 ($870/$900, draft)
+tune_02_heavy_cargo          606.66  232.3  128.9  107.0  125.0  13.4 110/198   0   0    0 1/1   3719   88.2  S:5 R:5 H:0 ($950/$1000, draft)
+tune_03_pad_contention       629.70  257.5  136.4   98.2  125.0  12.5 105/160   0   0    0 1/1   7938  122.1  S:5 R:5 H:0 ($950/$950, draft)
+tune_04_blackout_heavy       692.45  294.5  155.8  102.1  125.0  15.1 125/179   0   0    0 1/1   8516  134.9  S:6 R:6 H:0 ($1140/$1150, draft)
+tune_05_relay                486.82  167.0   87.3  100.2  125.0   7.3  83/198   0   0    0 1/1   9719  247.2  S:5 R:5 H:0 ($950/$950, draft)
+tune_06_strong_gale          722.45  311.8  167.3  102.7  125.0  15.6 127/180   0   0    0 0/0   7953   97.7  S:6 R:6 H:0 ($1140/$1150, draft)
+tune_07_multi_recon          634.09  259.5  138.2   99.9  125.0  11.5 111/173   0   0    0 3/3   7438   92.8  S:6 R:5 H:0 ($1030/$1050, draft)
+tune_08_dense_hubs           665.38  281.2  142.9  105.0  125.0  11.3 131/192   0   0    0 0/0   7969  138.2  S:5 R:5 H:0 ($950/$1000, draft)
+tune_09_cold_chain           616.63  242.4  133.4  105.1  125.0  10.8 125/185   0   0    0 0/0   5109   81.4  S:5 R:5 H:0 ($950/$1000, draft)
+tune_10_mixed                718.50  306.7  168.4   99.9  125.0  18.4 104/145   0   0    0 1/1   6297  103.3  S:5 R:5 H:0 ($950/$1000, draft)
+tune_11_tight_budget         649.73  266.6  142.7  101.5  125.0  14.0 104/157   0   0    0 1/1   7891  124.7  S:5 R:4 H:0 ($840/$850, draft)
+tune_12_heavy_cargo          600.65  238.4  125.2  100.1  125.0  11.9  87/149   0   0    0 2/2   4938  112.6  S:6 R:5 H:0 ($1030/$1050, draft)
+tune_13_pad_contention       719.77  307.0  169.5  103.3  125.0  14.9 127/193   0   0    0 1/1   7469   94.4  S:5 R:5 H:0 ($950/$1000, draft)
+tune_14_blackout_heavy       614.40  250.0  126.8  102.0  125.0  10.6 121/194   0   0    0 1/1   8219  106.8  S:5 R:5 H:0 ($950/$950, draft)
+tune_15_relay                536.30  192.0  104.2  105.9  125.0   9.2  68/147   0   0    0 1/1   7766   93.5  S:5 R:5 H:0 ($950/$1000, draft)
+tune_16_strong_gale          691.55  290.6  159.6   99.5  125.0  16.8 102/155   0   0    0 2/2   6297   94.4  S:6 R:5 H:0 ($1030/$1050, draft)
+tune_17_multi_recon          765.15  335.6  184.3  103.7  125.0  16.5 128/172   0   0    0 3/3   7125   99.9  S:6 R:6 H:0 ($1140/$1150, draft)
+tune_18_dense_hubs           718.89  307.0  166.8  105.2  125.0  14.9 114/148   0   0    0 1/1   6547   99.4  S:6 R:6 H:0 ($1140/$1150, draft)
+tune_19_cold_chain           659.18  277.6  143.5  101.6  125.0  11.4 108/164   0   0    0 2/2   8703  124.0  S:5 R:5 H:0 ($950/$1000, draft)
+tune_20_mixed                703.77  299.0  162.9  104.0  125.0  12.9 110/161   0   0    0 1/1   8375  104.2  S:6 R:5 H:0 ($1030/$1050, draft)
+hold_01_tight_budget         652.38  269.0  142.6  102.6  125.0  13.2 106/176   0   0    0 2/2   6141   86.8  S:5 R:4 H:0 ($840/$850, draft)
+hold_02_heavy_cargo          583.73  223.7  119.1  104.5  125.0  11.5 100/185   0   0    0 2/2   6375   93.1  S:5 R:5 H:0 ($950/$950, draft)
+hold_03_pad_contention       672.79  282.4  152.8  100.5  125.0  12.1 128/193   0   0    0 1/1   7625  104.1  S:5 R:5 H:0 ($950/$1000, draft)
+hold_04_blackout_heavy       636.36  267.6  133.7   99.3  125.0  10.7 122/193   0   0    0 2/2   8875  150.2  S:5 R:5 H:0 ($950/$1000, draft)
+hold_05_relay                532.83  192.2  102.0  105.5  125.0   8.1  74/154   0   0    0 1/1   8844  106.0  S:5 R:6 H:0 ($1060/$1100, draft)
+hold_06_strong_gale          705.33  296.9  162.6  104.0  125.0  16.9 127/181   0   0    0 0/0   7578  123.0  S:6 R:5 H:0 ($1030/$1050, draft)
+hold_07_multi_recon          691.31  292.4  156.5  102.5  125.0  14.9 119/167   0   0    0 3/3   5969   76.0  S:5 R:5 H:0 ($950/$950, draft)
+hold_08_dense_hubs           678.83  287.1  156.7   99.4  125.0  10.5 110/155   0   0    0 1/1   6438  105.4  S:5 R:6 H:0 ($1060/$1100, draft)
+hold_09_cold_chain           613.60  249.6  127.5  103.3  125.0   8.3 122/183   0   0    0 1/1   7609  106.4  S:5 R:5 H:0 ($950/$1000, draft)
+hold_10_mixed                653.13  267.6  146.1  100.3  125.0  14.2 112/184   0   0    0 1/1   5984  102.0  S:6 R:6 H:0 ($1140/$1150, draft)
+hold_11_tight_budget         689.05  288.7  155.2  105.7  125.0  14.3 117/171   0   0    0 1/1   4969  110.0  S:5 R:4 H:0 ($840/$850, draft)
+hold_12_heavy_cargo          615.19  248.2  131.8   98.5  125.0  11.7  80/152   0   0    0 2/2   5812   85.0  S:5 R:6 H:0 ($1060/$1100, draft)
+public (4): mean 673.55  min 607.32  SET 653.68 | crashes 0  nfz 0  invalid 0  failed 0 | max CPU 8719 ms  max init 16 ms  max tick 107.4 ms
+  tune (20): mean 656.02  min 486.82  SET 605.26 | crashes 0  nfz 0  invalid 0  failed 0 | max CPU 9719 ms  max init 16 ms  max tick 247.2 ms
+  hold (12): mean 643.71  min 532.83  SET 610.45 | crashes 0  nfz 0  invalid 0  failed 0 | max CPU 8875 ms  max init 31 ms  max tick 150.2 ms
+   all (36): mean 653.86  min 486.82  SET 603.75 | crashes 0  nfz 0  invalid 0  failed 0 | max CPU 9719 ms  max init 31 ms  max tick 247.2 ms
+
+=== difference against [1] bot (positive means better than [1]) ===
+  [2] candidate
+map                              [1]      [2]
+pub_01_valley_ops             200.95  +498.17
+pub_02_gale_corridor          176.90  +501.39
+pub_03_cold_chain_surge       215.88  +493.60
+pub_04_frontier_relay         100.22  +507.10
+tune_01_tight_budget          135.97  +552.27
+tune_02_heavy_cargo           248.60  +358.06
+tune_03_pad_contention        201.27  +428.43
+tune_04_blackout_heavy        159.59  +532.86
+tune_05_relay                  32.69  +454.13
+tune_06_strong_gale           258.13  +464.32
+tune_07_multi_recon           123.82  +510.27
+tune_08_dense_hubs            179.77  +485.61
+tune_09_cold_chain            243.13  +373.50
+tune_10_mixed                 151.48  +567.02
+tune_11_tight_budget          128.36  +521.37
+tune_12_heavy_cargo           165.68  +434.97
+tune_13_pad_contention        170.22  +549.55
+tune_14_blackout_heavy        246.39  +368.01
+tune_15_relay                 101.43  +434.87
+tune_16_strong_gale           116.36  +575.19
+tune_17_multi_recon           262.69  +502.46
+tune_18_dense_hubs            142.77  +576.12
+tune_19_cold_chain            194.86  +464.32
+tune_20_mixed                  77.37  +626.40
+hold_01_tight_budget          149.17  +503.21
+hold_02_heavy_cargo           162.87  +420.86
+hold_03_pad_contention        146.67  +526.12
+hold_04_blackout_heavy        118.25  +518.11
+hold_05_relay                  60.83  +472.00
+hold_06_strong_gale           209.33  +496.00
+hold_07_multi_recon           284.88  +406.43
+hold_08_dense_hubs            161.64  +517.19
+hold_09_cold_chain             92.11  +521.49
+hold_10_mixed                 257.73  +395.40
+hold_11_tight_budget          103.13  +585.92
+hold_12_heavy_cargo           146.48  +468.71
+public [2]: mean diff +500.06 (SE 2.84, n=4)  better on 4, worse on 0  set score +502.18
+  tune [2]: mean diff +488.99 (SE 16.89, n=20)  better on 20, worse on 0  set score +478.53
+  hold [2]: mean diff +485.95 (SE 16.17, n=12)  better on 12, worse on 0  set score +481.77
+   all [2]: mean diff +489.21 (SE 10.67, n=36)  better on 36, worse on 0  set score +478.68
+
+72 runs in 25.0 s, 12 workers, 16 logical cores

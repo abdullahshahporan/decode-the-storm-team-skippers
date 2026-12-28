@@ -1,0 +1,33 @@
+Running pre-submission self-check on: D:\Hackathon\decode-the-storm-team-skippers\candidate.py
+[PASS] AST security & import check passed.
+[PASS] SkyFleetController loaded in sandbox successfully.
+
+Checking scenario: pub_01_valley_ops.json
+[PASS] Timing OK (init_cpu: 15.62 ms, total_cpu: 2890.62 ms, avg_wall: 12.237 ms, max_wall: 59.187 ms).
+[PASS] 100% deterministic across repeated runs.
+       Fleet: S:5 R:5 H:0 ($950/$1000, draft)
+       Score: 699.12 (1000 base + early bonus) (val=295.8, sla=161.5, eff=100.2, safe=125.0, early=+16.7)
+       Ops: deliv=96/145, recon=0/0, crashes=0, nfz=0, invalid=0
+
+Checking scenario: pub_02_gale_corridor.json
+[PASS] Timing OK (init_cpu: 0.00 ms, total_cpu: 3515.62 ms, avg_wall: 14.618 ms, max_wall: 57.705 ms).
+[PASS] 100% deterministic across repeated runs.
+       Fleet: S:6 R:5 H:0 ($1030/$1050, draft)
+       Score: 678.29 (1000 base + early bonus) (val=281.4, sla=153.9, eff=101.9, safe=125.0, early=+16.0)
+       Ops: deliv=105/155, recon=1/1, crashes=0, nfz=0, invalid=0
+
+Checking scenario: pub_03_cold_chain_surge.json
+[PASS] Timing OK (init_cpu: 0.00 ms, total_cpu: 4218.75 ms, avg_wall: 17.690 ms, max_wall: 76.248 ms).
+[PASS] 100% deterministic across repeated runs.
+       Fleet: S:5 R:5 H:0 ($950/$1000, draft)
+       Score: 709.48 (1000 base + early bonus) (val=305.6, sla=162.0, eff=102.5, safe=125.0, early=+14.4)
+       Ops: deliv=115/160, recon=1/1, crashes=0, nfz=0, invalid=0
+
+Checking scenario: pub_04_frontier_relay.json
+[PASS] Timing OK (init_cpu: 0.00 ms, total_cpu: 5734.38 ms, avg_wall: 24.012 ms, max_wall: 69.181 ms).
+[PASS] 100% deterministic across repeated runs.
+       Fleet: S:5 R:6 H:0 ($1060/$1100, draft)
+       Score: 607.32 (1000 base + early bonus) (val=236.4, sla=129.1, eff=106.1, safe=125.0, early=+10.8)
+       Ops: deliv=72/145, recon=1/1, crashes=0, nfz=0, invalid=0
+
+[RESULT] All pre-submission checks PASSED.
